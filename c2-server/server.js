@@ -688,6 +688,14 @@ app.get(['/c2-dashboard', '/c2-home', '/render-c2'], (req, res) => {
     return res.redirect('/');
 });
 
+// WebRAT panel pages are loaded by JS via index.php?target=<section>
+app.get('/index.php', (req, res) => {
+    const allowed = ['panel', 'builder', 'community', 'notify', 'settings', 'subs'];
+    const target = String(req.query.target || 'panel').toLowerCase();
+    const dir = allowed.includes(target) ? target : 'panel';
+    res.sendFile(path.join(__dirname, 'c2', 'panel', dir, 'index.html'));
+});
+
 // Full WebRAT panel copy: serve its assets at the site root (index served by GET / below)
 app.use(express.static(path.join(__dirname, 'c2', 'panel'), {
     index: false,
