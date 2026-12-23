@@ -1,5 +1,5 @@
 :root{
-  --wr-bg:#0a0a0f;
+  --wr-bg:#0a0a0a;
   --wr-panel:#111119;
   --wr-panel-2:#16161f;
   --wr-line:#24242f;
@@ -53,7 +53,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   border:2px solid rgba(10,10,15,.85);
 }
 .wr-brand-name{
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:.95rem;
+  font-family:'JetBrains Mono',monospace;font-weight:900;font-size:.95rem;
   letter-spacing:3px;color:#fff;white-space:nowrap;
 }
 .wr-brand-sub{
@@ -81,7 +81,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   animation:wr-pulse 2.2s ease-in-out infinite;
 }
 .wr-counter-num{
-  font-family:'Orbitron',sans-serif;font-weight:900;font-size:1rem;
+  font-family:'JetBrains Mono',monospace;font-weight:900;font-size:1rem;
   color:#fff;line-height:1;min-width:14px;text-align:center;
 }
 .wr-counter-cap{
@@ -115,7 +115,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   display:flex;align-items:baseline;justify-content:space-between;
 }
 .wr-side-title{
-  font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;
   letter-spacing:2.4px;color:var(--wr-text);text-transform:uppercase;
 }
 .wr-side-count{font-size:.6rem;color:var(--wr-muted);letter-spacing:1.5px}
@@ -165,7 +165,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
 }
 .wr-device-body{flex:1;min-width:0}
 .wr-device-name{
-  font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;
   letter-spacing:.8px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .wr-device-meta{
@@ -183,7 +183,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   padding:46px 18px;text-align:center;color:var(--wr-muted);
   font-size:.68rem;letter-spacing:1.4px;line-height:1.9;
 }
-.wr-empty b{display:block;font-family:'Orbitron',sans-serif;color:var(--wr-line);font-size:1.8rem;letter-spacing:4px;margin-bottom:10px}
+.wr-empty b{display:block;font-family:'JetBrains Mono',monospace;color:var(--wr-line);font-size:1.8rem;letter-spacing:4px;margin-bottom:10px}
 
 .wr-side-foot{
   border-top:1px solid var(--wr-line);
@@ -200,7 +200,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   width:auto !important;min-width:0 !important;max-width:none !important;
   border-radius:6px !important;border:1px solid var(--wr-line) !important;
   background:#15151f !important;color:var(--wr-text) !important;
-  font-family:'Orbitron',sans-serif !important;font-size:.6rem !important;
+  font-family:'JetBrains Mono',monospace !important;font-size:.6rem !important;
   font-weight:700 !important;letter-spacing:1.4px !important;text-transform:uppercase !important;
   cursor:pointer !important;box-shadow:none !important;line-height:1 !important;
   text-decoration:none !important;
@@ -228,7 +228,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   min-height:calc(100vh - 150px);text-align:center;color:var(--wr-muted);
 }
 .wr-detail-empty .wr-glyph{
-  font-family:'Orbitron',sans-serif;font-size:3.2rem;font-weight:900;
+  font-family:'JetBrains Mono',monospace;font-size:3.2rem;font-weight:900;
   letter-spacing:8px;color:#1d1d28;margin-bottom:14px;
 }
 .wr-detail-empty p{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;margin:0}
@@ -245,7 +245,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
 }
 .wr-detail-title{min-width:0;flex:1}
 .wr-detail-title h1{
-  margin:0;font-family:'Orbitron',sans-serif;font-size:1.08rem;font-weight:900;
+  margin:0;font-family:'JetBrains Mono',monospace;font-size:1.08rem;font-weight:900;
   letter-spacing:1.6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .wr-detail-sub{
@@ -268,7 +268,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   width:auto !important;min-width:0 !important;max-width:none !important;
   background:transparent !important;border:none !important;border-radius:0 !important;
   color:var(--wr-muted) !important;
-  font-family:'Orbitron',sans-serif !important;font-size:.6rem !important;
+  font-family:'JetBrains Mono',monospace !important;font-size:.6rem !important;
   font-weight:700 !important;letter-spacing:1.5px !important;text-transform:uppercase !important;
   cursor:pointer !important;box-shadow:none !important;
   display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:7px;
@@ -289,7 +289,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
 @keyframes wr-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .wr-section-label{
   display:flex;align-items:center;gap:10px;
-  font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:700;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;
   letter-spacing:2.2px;color:var(--wr-muted);text-transform:uppercase;
   margin:0 0 12px;
 }
@@ -322,7 +322,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
   padding:22px 24px;background:rgba(17,17,25,.55);
 }
 .wr-tab-note h4{
-  margin:0 0 8px;font-family:'Orbitron',sans-serif;font-size:.72rem;
+  margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;
   letter-spacing:1.6px;color:var(--wr-text);text-transform:uppercase;
 }
 .wr-tab-note p{margin:0 0 14px;font-size:.7rem;line-height:1.8;color:var(--wr-muted)}
@@ -340,7 +340,7 @@ body.wr-body ::-webkit-scrollbar-thumb{background:#262632;border-radius:8px}
 /* ---------- vault ---------- */
 .wr-vault{margin-top:34px;border-top:1px solid var(--wr-line);padding-top:22px}
 .wr-vault-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.wr-vault-title{font-family:'Orbitron',sans-serif;font-size:.74rem;font-weight:900;letter-spacing:2px;color:var(--wr-text);text-transform:uppercase}
+.wr-vault-title{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:900;letter-spacing:2px;color:var(--wr-text);text-transform:uppercase}
 .wr-vault-total{font-size:.6rem;color:var(--wr-muted);letter-spacing:1.2px}
 .wr-vault-total b{color:var(--wr-orange)}
 .wr-table-wrap{overflow-x:auto;border:1px solid var(--wr-line-soft);border-radius:var(--wr-radius)}
