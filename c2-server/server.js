@@ -866,12 +866,55 @@ app.get('/dashboard', (req, res) => {
         </div>
         <div class="wr-top-spacer"></div>
         <div class="wr-top-status">RELAY <b>ONLINE</b> &nbsp;/&nbsp; TZ <span id="c2-tz-display">${getLocalTimezoneDisplay()}</span></div>
+        <button type="button" class="wr-theme-btn" id="wr-theme-toggle" title="Appearance">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Appearance
+        </button>
         <div class="wr-counter" id="wr-device-counter" title="Connected devices">
             <span class="wr-counter-dot"></span>
             <span class="wr-counter-num">${onlineCount}</span>
             <span class="wr-counter-cap">Devices<br>Connected</span>
         </div>
     </header>
+
+    <div class="wr-theme-pop" id="wr-theme-pop">
+        <div class="wr-theme-head">
+            <span>Appearance</span>
+            <button type="button" id="wr-theme-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="wr-theme-row">
+            <label for="wr-accent-pick">Accent color</label>
+            <input type="color" id="wr-accent-pick" value="#e63946">
+        </div>
+        <div class="wr-theme-row">
+            <label>Presets</label>
+            <div class="wr-swatches">
+                <button class="wr-swatch" data-accent="#e63946" style="background:#e63946" title="WebRAT Red"></button>
+                <button class="wr-swatch" data-accent="#ff6b1a" style="background:#ff6b1a" title="Ember"></button>
+                <button class="wr-swatch" data-accent="#39d98a" style="background:#39d98a" title="Moss"></button>
+                <button class="wr-swatch" data-accent="#4fc0d2" style="background:#4fc0d2" title="Teal"></button>
+                <button class="wr-swatch" data-accent="#9b7bff" style="background:#9b7bff" title="Violet"></button>
+                <button class="wr-swatch" data-accent="#e9b949" style="background:#e9b949" title="Ochre"></button>
+            </div>
+        </div>
+        <div class="wr-theme-row">
+            <label for="wr-bg-pick">Background</label>
+            <input type="color" id="wr-bg-pick" value="#0a0a0a">
+        </div>
+        <div class="wr-theme-row">
+            <label for="wr-bg-url">Image URL</label>
+            <input type="text" id="wr-bg-url" placeholder="https://...">
+        </div>
+        <div class="wr-theme-row">
+            <label for="wr-bg-file">Image file</label>
+            <input type="file" id="wr-bg-file" accept="image/*" style="display:none">
+            <button type="button" class="wr-btn wr-btn-ghost" id="wr-bg-file-btn" style="height:28px!important;min-height:28px!important;padding:0 10px!important;font-size:.55rem!important">Choose...</button>
+        </div>
+        <div class="wr-theme-actions">
+            <button type="button" class="wr-btn" id="wr-theme-reset">Reset</button>
+            <button type="button" class="wr-btn wr-btn-primary" id="wr-theme-apply">Apply</button>
+        </div>
+    </div>
 
     <main class="wr-layout">
         <aside class="wr-sidebar">

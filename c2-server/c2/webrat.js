@@ -151,3 +151,108 @@
     toast._wrTimer = setTimeout(function () { toast.classList.remove('wr-show'); }, 3600);
   };
 })();
+
+/* ---------- appearance: custom accent, background color & image ---------- */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var body = document.body;
+  var toggle = document.getElementById('wr-theme-toggle');
+  var pop = document.getElementById('wr-theme-pop');
+  if (!toggle || !pop) return;
+
+  var accentInput = document.getElementById('wr-accent-pick');
+  var bgInput = document.getElementById('wr-bg-pick');
+  var urlInput = document.getElementById('wr-bg-url');
+  var fileInput = document.getElementById('wr-bg-file');
+  var fileBtn = document.getElementById('wr-bg-file-btn');
+  var applyBtn = document.getElementById('wr-theme-apply');
+  var resetBtn = document.getElementById('wr-theme-reset');
+  var closeBtn = document.getElementById('wr-theme-close');
+
+  var DEFAULTS = { accent: '#e63946', bg: '#0a0a0a', image: '' };
+  var state = Object.assign({}, DEFAULTS);
+
+  function readState() {
+    try {
+      var raw = localStorage.getItem('wr_theme');
+      if (raw) state = Object.assign({}, DEFAULTS, JSON.parse(raw));
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem('wr_theme', JSON.stringify(state)); } catch (e) {}
+  }
+
+  function apply(persist) {
+    root.style.setProperty('--wr-accent', state.accent || DEFAULTS.accent);
+    root.style.setProperty('--wr-bg', state.bg || DEFAULTS.bg);
+    if (state.image) {
+      body.style.setProperty('--wr-bg-image', 'linear-gradient(rgba(10,10,15,.72),rgba(10,10,15,.72)), url("' + state.image.replace(/"/g, '\\"') + '")');
+      body.style.setProperty('--wr-bg-size', 'cover');
+      body.style.setProperty('--wr-bg-pos', 'center');
+    } else {
+      body.style.removeProperty('--wr-bg-image');
+      body.style.removeProperty('--wr-bg-size');
+      body.style.removeProperty('--wr-bg-pos');
+    }
+    accentInput.value = state.accent || DEFAULTS.accent;
+    bgInput.value = state.bg || DEFAULTS.bg;
+    urlInput.value = state.image && state.image.indexOf('data:') !== 0 ? state.image : '';
+    if (persist !== false) saveState();
+  }
+
+  readState();
+  apply(false);
+
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    pop.classList.toggle('wr-open');
+  });
+  closeBtn.addEventListener('click', function () { pop.classList.remove('wr-open'); });
+  document.addEventListener('click', function (e) {
+    if (!pop.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) pop.classList.remove('wr-open');
+  });
+
+  accentInput.addEventListener('input', function () {
+    state.accent = accentInput.value;
+    apply();
+  });
+  bgInput.addEventListener('input', function () {
+    state.bg = bgInput.value;
+    apply();
+  });
+  pop.querySelectorAll('.wr-swatch').forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      state.accent = sw.getAttribute('data-accent');
+      apply();
+    });
+  });
+  urlInput.addEventListener('change', function () {
+    state.image = urlInput.value.trim();
+    apply();
+  });
+  fileBtn.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      state.image = String(reader.result || '');
+      apply();
+    };
+    reader.readAsDataURL(f);
+  });
+  applyBtn.addEventListener('click', function () {
+    if (urlInput.value.trim()) state.image = urlInput.value.trim();
+    apply();
+    pop.classList.remove('wr-open');
+    if (window.wrToast) window.wrToast('APPEARANCE_SAVED', 'ok');
+  });
+  resetBtn.addEventListener('click', function () {
+    state = Object.assign({}, DEFAULTS);
+    fileInput.value = '';
+    apply();
+    if (window.wrToast) window.wrToast('APPEARANCE_RESET', 'ok');
+  });
+})();
