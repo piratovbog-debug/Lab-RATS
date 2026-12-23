@@ -163,6 +163,7 @@
 
   var accentInput = document.getElementById('wr-accent-pick');
   var bgInput = document.getElementById('wr-bg-pick');
+  var fontSelect = document.getElementById('wr-font-pick');
   var urlInput = document.getElementById('wr-bg-url');
   var fileInput = document.getElementById('wr-bg-file');
   var fileBtn = document.getElementById('wr-bg-file-btn');
@@ -170,7 +171,7 @@
   var resetBtn = document.getElementById('wr-theme-reset');
   var closeBtn = document.getElementById('wr-theme-close');
 
-  var DEFAULTS = { accent: '#e63946', bg: '#0a0a0a', image: '' };
+  var DEFAULTS = { accent: '#e63946', bg: '#0a0a0a', image: '', font: "'JetBrains Mono','Cascadia Mono',Consolas,monospace" };
   var state = Object.assign({}, DEFAULTS);
 
   function readState() {
@@ -186,6 +187,7 @@
 
   function apply(persist) {
     root.style.setProperty('--wr-accent', state.accent || DEFAULTS.accent);
+    root.style.setProperty('--wr-font', state.font || DEFAULTS.font);
     root.style.setProperty('--wr-bg', state.bg || DEFAULTS.bg);
     if (state.image) {
       body.style.setProperty('--wr-bg-image', 'linear-gradient(rgba(10,10,15,.72),rgba(10,10,15,.72)), url("' + state.image.replace(/"/g, '\\"') + '")');
@@ -198,6 +200,7 @@
     }
     accentInput.value = state.accent || DEFAULTS.accent;
     bgInput.value = state.bg || DEFAULTS.bg;
+    if (fontSelect) fontSelect.value = state.font || DEFAULTS.font;
     urlInput.value = state.image && state.image.indexOf('data:') !== 0 ? state.image : '';
     if (persist !== false) saveState();
   }
@@ -220,6 +223,10 @@
   });
   bgInput.addEventListener('input', function () {
     state.bg = bgInput.value;
+    apply();
+  });
+  if (fontSelect) fontSelect.addEventListener('change', function () {
+    state.font = fontSelect.value;
     apply();
   });
   pop.querySelectorAll('.wr-swatch').forEach(function (sw) {

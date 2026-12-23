@@ -853,7 +853,9 @@ app.get('/dashboard', (req, res) => {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEBRAT // OPERATOR PANEL</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/c2/webrat.css?v=${Date.now()}">
 </head>
 <body class="wr-body">
@@ -896,6 +898,19 @@ app.get('/dashboard', (req, res) => {
                 <button class="wr-swatch" data-accent="#9b7bff" style="background:#9b7bff" title="Violet"></button>
                 <button class="wr-swatch" data-accent="#e9b949" style="background:#e9b949" title="Ochre"></button>
             </div>
+        </div>
+        <div class="wr-theme-row">
+            <label for="wr-font-pick">Font</label>
+            <select id="wr-font-pick">
+                <option value="'JetBrains Mono','Cascadia Mono',Consolas,monospace">JetBrains Mono</option>
+                <option value="'Share Tech Mono',monospace">Share Tech Mono</option>
+                <option value="'Fira Code',Consolas,monospace">Fira Code</option>
+                <option value="'IBM Plex Mono',monospace">IBM Plex Mono</option>
+                <option value="'Space Mono',monospace">Space Mono</option>
+                <option value="'VT323',monospace">VT323 (pixel)</option>
+                <option value="'Cascadia Mono',Consolas,'Courier New',monospace">Cascadia / Consolas</option>
+                <option value="monospace">WebRAT (monospace)</option>
+            </select>
         </div>
         <div class="wr-theme-row">
             <label for="wr-bg-pick">Background</label>
